@@ -1,0 +1,38 @@
+[project]
+name = "llmidi"
+version = "0.1.0"
+description = "An LLM-powered MIDI Sequencer"
+authors = [
+    { name = "Ryan Gerstenkorn", email = "me@ryanjarv.sh" },
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "python-rtmidi>=1.5.8",
+    "typer>=0.20.0",
+]
+
+
+[tool.setuptools.package-data]
+generated = ['data/generated']
+
+[dependency-groups]
+dev = [
+    "mypy>=1.17.1",
+]
+lint = [
+    "ruff>=0.11.13",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.uv]
+package = true
+
+# This is the key section for creating an executable
+[project.scripts]
+llmidi = "llmidi_cli:app"
